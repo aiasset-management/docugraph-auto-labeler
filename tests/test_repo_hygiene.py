@@ -11,7 +11,6 @@ import re
 from pathlib import Path
 
 import pytest
-import tomllib
 
 import docugraph_sdk
 
@@ -67,10 +66,24 @@ def test_no_unfilled_placeholders() -> None:
     )
 
 
+def _declared_version() -> str:
+    """Read project.version out of pyproject.toml.
+
+    Deliberately not via ``tomllib``: that is stdlib only from Python 3.11, and
+    this package supports 3.10. Adding ``tomli`` just for one line in one test
+    is not worth a dependency, so this reads the single field it needs.
+    """
+    text = (REPO / "pyproject.toml").read_text(encoding="utf-8")
+    project = re.search(r"^\[project\]\s*$(.*?)(?=^\[|\Z)", text, re.M | re.S)
+    assert project, "pyproject.toml has no [project] section"
+    match = re.search(r"""^version\s*=\s*["']([^"']+)["']""", project.group(1), re.M)
+    assert match, "[project] has no version field"
+    return match.group(1)
+
+
 def test_version_is_consistent() -> None:
     """pyproject, package __version__ and the changelog must agree."""
-    pyproject = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
-    declared = pyproject["project"]["version"]
+    declared = _declared_version()
 
     assert docugraph_sdk.__version__ == declared, (
         f"__version__ is {docugraph_sdk.__version__}, pyproject says {declared}"

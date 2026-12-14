@@ -1,0 +1,27 @@
+# Normalise line endings so a checkout on Windows and one on Linux produce the
+# same bytes in the repository. Without this, a contributor's local Git config
+# decides, and files show up as wholly rewritten in diffs they never touched.
+
+# Everything Git detects as text is stored with LF.
+* text=auto eol=lf
+
+# Shell scripts must keep LF or they will not run on Linux or macOS.
+*.sh text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never convert, never diff as text.
+*.png  binary
+*.webp binary
+*.gif  binary
+*.jpg  binary
+*.jpeg binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.whl  binary
+
+# Keep generated lock-style files out of diffs by default.
+*.lock linguist-generated=true
