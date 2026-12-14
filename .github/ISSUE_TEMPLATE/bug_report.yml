@@ -1,0 +1,48 @@
+name: Bug report
+description: Something does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. A minimal export that reproduces the problem is the single most useful thing you can attach.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Code or CLI command. Attach a minimal export file if you can share one.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Full traceback
+      render: shell
+  - type: input
+    id: version
+    attributes:
+      label: docugraph-sdk version
+      placeholder: "0.1.0  (python -c 'import docugraph_sdk; print(docugraph_sdk.__version__)')"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: "3.12.4, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: checkboxes
+    id: sanitised
+    attributes:
+      label: Confidentiality
+      options:
+        - label: Anything I attached contains no confidential document content
+          required: true

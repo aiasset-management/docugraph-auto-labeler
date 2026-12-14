@@ -1,0 +1,75 @@
+{
+  "_comment": [
+    "Single source of truth for every corpus figure quoted in public documentation.",
+    "Anything published as a number about the reference corpus must come from here,",
+    "and tests/test_repo_hygiene.py fails if a document quotes a figure that has",
+    "been superseded. A number in a README with no test behind it rots silently.",
+    "Regenerate by re-running the verification against the corpus, then update",
+    "every file listed in quoted_in."
+  ],
+  "verified_on": "2026-12-12",
+  "method": "Direct count over every JSON export in the reference corpus; no sampling.",
+  "corpus": {
+    "documents": 154,
+    "pages": 3099,
+    "elements": 37625,
+    "text_cells": 1415836,
+    "elements_with_details": 1411
+  },
+  "confidence": {
+    "mean": 0.922,
+    "min": 0.3,
+    "max": 0.99,
+    "elements_with_confidence": 37625
+  },
+  "geometry_proof": {
+    "claim": "bbox is [x0, y0, x1, y1], not [x, y, width, height]",
+    "elements_checked": 37625,
+    "impossible_if_read_as_xywh": 25445,
+    "percent": 68
+  },
+  "labels": {
+    "declared_total": 20,
+    "observed_in_corpus": 15,
+    "not_observed": [
+      "checkbox_selected",
+      "checkbox_unselected",
+      "document_index",
+      "form",
+      "key_value_region"
+    ],
+    "note": "The 5 unobserved labels are form-oriented. The reference corpus is research papers, which contain no forms, so their absence is expected and is not evidence the labels are unused.",
+    "counts": {
+      "text": 14810,
+      "reference_item": 5988,
+      "page_header": 4700,
+      "section_header": 2926,
+      "list_item": 2040,
+      "formula": 1639,
+      "picture": 1129,
+      "caption": 1106,
+      "code": 885,
+      "page_footer": 845,
+      "formula_number": 561,
+      "footnote": 536,
+      "table": 282,
+      "title": 153,
+      "aside_text": 25
+    }
+  },
+  "superseded": {
+    "_comment": "Figures published earlier that were wrong. Tests fail if any reappears.",
+    "pages": [3693],
+    "confidence_mean": [0.918],
+    "geometry_sample": [12141, 8055],
+    "export_count": [155]
+  },
+  "quoted_in": [
+    "README.md",
+    "docs/schema.md",
+    "schema/docugraph-v1.schema.json",
+    "CHANGELOG.md",
+    "src/docugraph_sdk/model.py",
+    "src/docugraph_sdk/torch_dataset.py"
+  ]
+}

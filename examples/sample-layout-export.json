@@ -1,0 +1,1058 @@
+{
+ "file_name": "Gupta2024.pdf",
+ "fonts": [
+  {
+   "id": 1,
+   "name": "MyriadPro-Bold",
+   "bold": true,
+   "italic": false
+  },
+  {
+   "id": 2,
+   "name": "MyriadPro-Light",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 3,
+   "name": "MyriadPro-Regular",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 4,
+   "name": "MyriadPro-It",
+   "bold": false,
+   "italic": true
+  },
+  {
+   "id": 5,
+   "name": "MyriadPro-Regular2",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 6,
+   "name": "MyriadPro-Semibold",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 7,
+   "name": "WarnockPro-Regular",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 8,
+   "name": "Code2000",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 9,
+   "name": "WarnockPro-It",
+   "bold": false,
+   "italic": true
+  },
+  {
+   "id": 10,
+   "name": "MyriadPro-LightIt",
+   "bold": false,
+   "italic": true
+  },
+  {
+   "id": 11,
+   "name": "MTSY",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 12,
+   "name": "WarnockPro-It3",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 13,
+   "name": "MTMI2",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 14,
+   "name": "WarnockPro-Regular3",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 15,
+   "name": "MTSYN2",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 16,
+   "name": "WarnockPro-It2",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 17,
+   "name": "MTSYN",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 18,
+   "name": "MTMI",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 19,
+   "name": "WarnockPro-Regular2",
+   "bold": false,
+   "italic": false
+  },
+  {
+   "id": 20,
+   "name": "CMEX102",
+   "bold": false,
+   "italic": false
+  }
+ ],
+ "pages": [
+  {
+   "width": 595.28,
+   "height": 790.87,
+   "page_number": 1,
+   "elements": [
+    {
+     "id": 1,
+     "label": "page_header",
+     "confidence": 0.87,
+     "bbox": [
+      55.94,
+      32.315,
+      204.438,
+      50.973
+     ],
+     "text": "Gupta et al. GenomeBiology (2024) 25:23 https://doi.org/10.1186/s13059-023-03162-x",
+     "text_cells": [
+      {
+       "text": "Gupta",
+       "quad": [
+        56.622,
+        40.999,
+        77.254,
+        40.999,
+        77.254,
+        34.191,
+        56.622,
+        34.191
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "et",
+       "quad": [
+        78.95,
+        40.749,
+        85.078,
+        40.749,
+        85.078,
+        33.943,
+        78.95,
+        33.943
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "al.",
+       "quad": [
+        86.534,
+        40.749,
+        94.109,
+        40.749,
+        94.109,
+        33.943,
+        86.534,
+        33.943
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "GenomeBiology",
+       "quad": [
+        95.565,
+        40.749,
+        148.1,
+        40.749,
+        148.1,
+        33.943,
+        95.565,
+        33.943
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "label": "page_header",
+     "confidence": 0.91,
+     "bbox": [
+      451.903,
+      33.198,
+      539.447,
+      45.652
+     ],
+     "text": "Genome Biology",
+     "text_cells": [
+      {
+       "text": "Genome",
+       "quad": [
+        452.336,
+        44.709,
+        496.91,
+        44.709,
+        496.91,
+        34.131,
+        452.336,
+        34.131
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 5,
+       "font_size": 12.5
+      },
+      {
+       "text": "Biology",
+       "quad": [
+        499.546,
+        44.709,
+        538.576,
+        44.709,
+        538.576,
+        34.131,
+        499.546,
+        34.131
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 5,
+       "font_size": 12.5
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "label": "section_header",
+     "confidence": 0.77,
+     "bbox": [
+      62.322,
+      91.172,
+      119.516,
+      101.626
+     ],
+     "text": "METHOD",
+     "text_cells": []
+    },
+    {
+     "id": 4,
+     "label": "section_header",
+     "confidence": 0.74,
+     "bbox": [
+      462.96,
+      90.013,
+      535.542,
+      103.379
+     ],
+     "text": "OpenAccess",
+     "text_cells": []
+    },
+    {
+     "id": 5,
+     "label": "title",
+     "confidence": 0.91,
+     "bbox": [
+      56.699,
+      119.513,
+      521.812,
+      195.354
+     ],
+     "text": "Improved modeling of RNA-binding protein motifs in an interpretable neural model of RNA splicing",
+     "text_cells": []
+    },
+    {
+     "id": 6,
+     "label": "picture",
+     "confidence": 0.87,
+     "bbox": [
+      509.208,
+      107.652,
+      539.368,
+      137.883
+     ],
+     "text": "",
+     "details": {
+      "picture": {
+       "class_name": "icon",
+       "confidence": 0.62
+      }
+     },
+     "text_cells": []
+    },
+    {
+     "id": 7,
+     "label": "text",
+     "confidence": 0.95,
+     "bbox": [
+      56.053,
+      210.817,
+      514.201,
+      235.742
+     ],
+     "text": "Kavi Gupta1, Chenxi Yang2, Kayla McCue3, Osbert Bastani4, Phillip A. Sharp3,5, Christopher B. Burge3* and Armando Solar-Lezama1*",
+     "text_cells": []
+    },
+    {
+     "id": 8,
+     "label": "text",
+     "confidence": 0.76,
+     "bbox": [
+      56.22,
+      267.879,
+      155.373,
+      284.396
+     ],
+     "text": "*Correspondence: cburge@mit.edu; asolar@mit.edu",
+     "text_cells": []
+    },
+    {
+     "id": 9,
+     "label": "text",
+     "confidence": 0.63,
+     "bbox": [
+      56.32,
+      290.782,
+      152.402,
+      334.501
+     ],
+     "text": "1 Department of Electrical Engineering and Computer Science, Massachusetts Institute of Technology, Cambridge,MA 02139, USA",
+     "text_cells": []
+    },
+    {
+     "id": 10,
+     "label": "footnote",
+     "confidence": 0.57,
+     "bbox": [
+      56.065,
+      336.147,
+      151.363,
+      397.585
+     ],
+     "text": "2 Department of Computer Science, University of Texas at Austin, Austin, TX 78712, USA 3 Department of Biology, Massachusetts Institute of Technology, Cambridge,MA 02139, USA",
+     "text_cells": []
+    },
+    {
+     "id": 11,
+     "label": "text",
+     "confidence": 0.57,
+     "bbox": [
+      55.868,
+      398.719,
+      152.926,
+      470.046
+     ],
+     "text": "4 Department of Computer and Information Science, University of Pennsylvania, Philadelphia, PA 19104, USA 5 Koch Institute of Integrative Cancer Research, Massachusetts Institute of Technology, Cambridge, MA02139, USA",
+     "text_cells": []
+    },
+    {
+     "id": 12,
+     "label": "section_header",
+     "confidence": 0.9,
+     "bbox": [
+      184.574,
+      271.779,
+      224.355,
+      280.769
+     ],
+     "text": "Abstract",
+     "text_cells": []
+    },
+    {
+     "id": 13,
+     "label": "text",
+     "confidence": 0.98,
+     "bbox": [
+      184.341,
+      286.933,
+      532.934,
+      391.687
+     ],
+     "text": "Sequence-specific RNA-binding proteins (RBPs) play central roles in splicing decisions. Here, we describe a modular splicing architecture that leverages in vitro-derived RNA affinity models for 79 human RBPs and the annotated human genome to produce improved models of RBP binding and activity. Binding and activity are modeled by separate Motif and Aggregator components that can be mixed and matche",
+     "text_cells": []
+    },
+    {
+     "id": 14,
+     "label": "text",
+     "confidence": 0.95,
+     "bbox": [
+      184.088,
+      398.884,
+      510.572,
+      421.219
+     ],
+     "text": "Keywords: Alternative splicing, Genome interpretation, Machine learning, Neural network, RNA processing, RNA-binding protein, Variant interpretation",
+     "text_cells": []
+    },
+    {
+     "id": 15,
+     "label": "section_header",
+     "confidence": 0.93,
+     "bbox": [
+      178.318,
+      437.782,
+      234.515,
+      448.402
+     ],
+     "text": "Background",
+     "text_cells": []
+    },
+    {
+     "id": 16,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      177.928,
+      453.493,
+      539.523,
+      576.571
+     ],
+     "text": "Genomic sequences encode the form and function of organisms, and their interpretation is an important scientific goal. The complex gene architectures present in metazoans makes this particularly challenging. Non-coding segments, or introns, frequently interrupt the coding sequence in eukaryotic genes (with 10 or more per gene on average in mammals), requiring intron excision and ligation of the fl",
+     "text_cells": []
+    },
+    {
+     "id": 17,
+     "label": "text",
+     "confidence": 0.97,
+     "bbox": [
+      178.009,
+      580.125,
+      539.57,
+      618.703
+     ],
+     "text": "As the human genome was being sequenced and assembled, gene prediction was a priority, and incorporating detailed models of RNA splicing features proved useful [2]. Models more specifically focused on various aspects of splicing rather than gene finding",
+     "text_cells": []
+    },
+    {
+     "id": 18,
+     "label": "picture",
+     "confidence": 0.81,
+     "bbox": [
+      56.631,
+      647.883,
+      165.256,
+      676.135
+     ],
+     "text": "",
+     "details": {
+      "picture": {
+       "class_name": "logo",
+       "confidence": 0.98
+      }
+     },
+     "text_cells": []
+    },
+    {
+     "id": 19,
+     "label": "text",
+     "confidence": 0.87,
+     "bbox": [
+      177.586,
+      648.116,
+      539.676,
+      711.46
+     ],
+     "text": "\u00a9TheAuthor(s) 2024. OpenAccess This article is licensed under a Creative CommonsAttribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other th",
+     "text_cells": []
+    }
+   ]
+  },
+  {
+   "width": 595.28,
+   "height": 790.87,
+   "page_number": 2,
+   "elements": [
+    {
+     "id": 1,
+     "label": "page_header",
+     "confidence": 0.38,
+     "bbox": [
+      56.193,
+      32.242,
+      203.63,
+      40.983
+     ],
+     "text": "Gupta et al. GenomeBiology (2024) 25:23",
+     "text_cells": [
+      {
+       "text": "Gupta",
+       "quad": [
+        56.694,
+        40.745,
+        77.326,
+        40.745,
+        77.326,
+        33.938,
+        56.694,
+        33.938
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "et",
+       "quad": [
+        79.022,
+        40.744,
+        85.15,
+        40.744,
+        85.15,
+        33.938,
+        79.022,
+        33.938
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "al.",
+       "quad": [
+        86.606,
+        40.744,
+        94.181,
+        40.744,
+        94.181,
+        33.938,
+        86.606,
+        33.938
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "GenomeBiology",
+       "quad": [
+        95.637,
+        40.744,
+        148.171,
+        40.744,
+        148.171,
+        33.938,
+        95.637,
+        33.938
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "label": "page_header",
+     "confidence": 0.93,
+     "bbox": [
+      497.928,
+      33.271,
+      538.953,
+      41.896
+     ],
+     "text": "Page 2 of 23",
+     "text_cells": [
+      {
+       "text": "Page",
+       "quad": [
+        498.15,
+        41.265,
+        514.534,
+        41.265,
+        514.534,
+        34.458,
+        498.15,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "2",
+       "quad": [
+        516.23,
+        41.265,
+        520.334,
+        41.265,
+        520.334,
+        34.458,
+        516.23,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "of",
+       "quad": [
+        522.03,
+        41.265,
+        528.758,
+        41.265,
+        528.758,
+        34.458,
+        522.03,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "23",
+       "quad": [
+        530.454,
+        41.265,
+        538.662,
+        41.265,
+        538.662,
+        34.458,
+        530.454,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      116.776,
+      88.51,
+      478.53,
+      225.033
+     ],
+     "text": "have since been developed. The splice site motifs were the first aspects to be modeled, typically by giving scores for short sequences as potential 5\u2032 splice sites (5\u2032SS) or 3\u2032 splice sites (3\u2032SS)-the sites recognized at the beginning and ends of introns [3-5]. However, these motifs were found to be insufficient to predict splicing patterns, even in the simpler case where all introns are short [6]",
+     "text_cells": []
+    },
+    {
+     "id": 4,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      116.715,
+      229.213,
+      478.309,
+      309.93
+     ],
+     "text": "Related problems have since been tackled, such as predicting the splicing phenotypes of mutations or predicting aspects of alternative splicing such as the percent spliced in (PSI) values of exons or the direction of changes in exon inclusion between different tissues [8-13]. Most models emphasized features known to be recognized in splicing, but to improve accuracy, some models also considered fe",
+     "text_cells": []
+    },
+    {
+     "id": 5,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      116.83,
+      314.216,
+      478.522,
+      423.362
+     ],
+     "text": "More recently, some attention has returned to the question of predicting splicing from raw sequence using neural network methods that have been highly successful at predictive tasks in many fields [16-18]. Rather than curating features by hand, these machine learning methods have feature selection built into their training process, albeit in a manner that makes extracting and interpreting these fe",
+     "text_cells": []
+    },
+    {
+     "id": 6,
+     "label": "caption",
+     "confidence": 0.9,
+     "bbox": [
+      126.265,
+      455.613,
+      444.918,
+      469.702
+     ],
+     "text": "(a) Black-box (b) Splicing Mechanism (c) Ours",
+     "text_cells": []
+    },
+    {
+     "id": 7,
+     "label": "picture",
+     "confidence": 0.98,
+     "bbox": [
+      127.043,
+      486.787,
+      468.106,
+      668.639
+     ],
+     "text": "",
+     "details": {
+      "picture": {
+       "class_name": "engineering_drawing",
+       "confidence": 0.84
+      }
+     },
+     "text_cells": []
+    },
+    {
+     "id": 8,
+     "label": "caption",
+     "confidence": 0.97,
+     "bbox": [
+      122.741,
+      671.496,
+      464.849,
+      719.663
+     ],
+     "text": "Fig. 1 Types of models of RNA splicing. a SpliceAI models splicing as a black box mapping from pre-mRNA to splice sites. b We conceptualize splicing as a process in which various protein and ribonucleoprotein factors bind to the pre-mRNA sequence and influence which sites are chosen as splice sites and which are not. c Our SAM model predicts 5\u2032 and 3\u2032 splice site motifs and RBP binding motifs firs",
+     "text_cells": []
+    }
+   ]
+  },
+  {
+   "width": 595.28,
+   "height": 790.87,
+   "page_number": 3,
+   "elements": [
+    {
+     "id": 1,
+     "label": "page_header",
+     "confidence": 0.33,
+     "bbox": [
+      56.192,
+      32.332,
+      203.567,
+      40.941
+     ],
+     "text": "Gupta et al. GenomeBiology (2024) 25:23",
+     "text_cells": [
+      {
+       "text": "Gupta",
+       "quad": [
+        56.693,
+        40.749,
+        77.325,
+        40.749,
+        77.325,
+        33.941,
+        56.693,
+        33.941
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "et",
+       "quad": [
+        79.021,
+        40.747,
+        85.149,
+        40.747,
+        85.149,
+        33.941,
+        79.021,
+        33.941
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "al.",
+       "quad": [
+        86.605,
+        40.747,
+        94.18,
+        40.747,
+        94.18,
+        33.941,
+        86.605,
+        33.941
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      },
+      {
+       "text": "GenomeBiology",
+       "quad": [
+        95.636,
+        40.747,
+        148.171,
+        40.747,
+        148.171,
+        33.941,
+        95.636,
+        33.941
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 4,
+       "font_size": 8.0
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "label": "page_header",
+     "confidence": 0.9,
+     "bbox": [
+      497.99,
+      33.35,
+      538.963,
+      41.824
+     ],
+     "text": "Page 3 of 23",
+     "text_cells": [
+      {
+       "text": "Page",
+       "quad": [
+        498.072,
+        41.266,
+        514.456,
+        41.266,
+        514.456,
+        34.458,
+        498.072,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "3",
+       "quad": [
+        516.152,
+        41.266,
+        520.256,
+        41.266,
+        520.256,
+        34.458,
+        516.152,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "of",
+       "quad": [
+        521.952,
+        41.266,
+        528.68,
+        41.266,
+        528.68,
+        34.458,
+        521.952,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      },
+      {
+       "text": "23",
+       "quad": [
+        530.376,
+        41.266,
+        538.584,
+        41.266,
+        538.584,
+        34.458,
+        530.376,
+        34.458
+       ],
+       "ltr": true,
+       "confidence": 1.0,
+       "from_ocr": false,
+       "rgba": "000000ff",
+       "font_id": 3,
+       "font_size": 8.0
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      117.126,
+      88.715,
+      478.494,
+      169.109
+     ],
+     "text": "allow extraction of which specific features are of general utility in predicting splicing, although some clues can be gleaned about sequences important for prediction of individual splice sites using in silico mutagenesis [18]. Related CNNs have been developed for prediction of tissue-specific splicing patterns [19, 20]. Some recent work [21] has explored more interpretable learned models of splic",
+     "text_cells": []
+    },
+    {
+     "id": 4,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      116.994,
+      173.8,
+      478.51,
+      338.503
+     ],
+     "text": "A recent line of research in AI has focused on interpretable neural networks that use some intermediate processing of the input that corresponds to known information about a particular process [22, 23]. These techniques use auxiliary losses on intermediate layers to ensure that the network actually makes predictions based on general underlying data. Here, we instead use a hard constraint that requ",
+     "text_cells": []
+    },
+    {
+     "id": 5,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      116.891,
+      343.671,
+      478.67,
+      565.387
+     ],
+     "text": "Here, we sought to develop predictive splicing models that are interpretable and achieve high accuracy on gene-level splicing, with interpretability the paramount goal. This was achieved by developing sub-models inside of our Sparse Adjusted Motif (SAM) model that are directly anchored to known biology. Our Local Splice Site Identifier (LSSI) model learns the 3\u2032SS and 5\u2032SS motifs, and what we call",
+     "text_cells": []
+    },
+    {
+     "id": 6,
+     "label": "section_header",
+     "confidence": 0.92,
+     "bbox": [
+      117.341,
+      588.534,
+      220.348,
+      597.13
+     ],
+     "text": "Results and discussion",
+     "text_cells": []
+    },
+    {
+     "id": 7,
+     "label": "section_header",
+     "confidence": 0.9,
+     "bbox": [
+      117.24,
+      602.872,
+      346.22,
+      612.116
+     ],
+     "text": "Amodular architecture for splicing with enforced sparsity",
+     "text_cells": []
+    },
+    {
+     "id": 8,
+     "label": "text",
+     "confidence": 0.99,
+     "bbox": [
+      117.003,
+      617.872,
+      478.767,
+      697.369
+     ],
+     "text": "Our approach combines neural techniques with a modular structure that constrains the model to consider elements relevant to splicing. The three main model components are (1) a Local Splice Site Identifier (LSSI) which models the 5\u2032SS and polypyrimidine tract (PPT)/3\u2032SS; (2) a 'Motif Model,' which incorporates motifs representing in vitro binding specificity of several dozen RBPs; and (3) an 'Aggre",
+     "text_cells": []
+    },
+    {
+     "id": 9,
+     "label": "text",
+     "confidence": 0.97,
+     "bbox": [
+      116.872,
+      702.686,
+      478.373,
+      726.266
+     ],
+     "text": "The 3\u2032SS and 5\u2032SS have fairly strong core motifs, which are often captured by graphical models trained using maximum-entropy estimation or other methods [5]. We chose",
+     "text_cells": []
+    }
+   ]
+  }
+ ]
+}

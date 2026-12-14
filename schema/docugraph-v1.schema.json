@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datalabeling.aiasset-management.com/schema/docugraph-v1.schema.json",
+  "title": "DocuGraph export, version 1",
+  "description": "The format DocuGraph Auto Labeler produces. Verified against 154 real exports covering 3,099 pages and 37,625 elements on 2026-12-12. One file describes one document.",
+  "type": "object",
+  "required": [
+    "file_name",
+    "pages"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "file_name": {
+      "type": "string",
+      "description": "Source document filename, e.g. report.pdf"
+    },
+    "fonts": {
+      "type": "array",
+      "description": "Fonts referenced by text_cells[].font_id.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "italic": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    }
+  },
+  "$defs": {
+    "page": {
+      "type": "object",
+      "required": [
+        "page_number",
+        "width",
+        "height",
+        "elements"
+      ],
+      "properties": {
+        "page_number": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1-based."
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Page width in PDF points (72 per inch). A4 is 595.28."
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Page height in PDF points. A4 is 841.89."
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "bbox"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer",
+          "description": "Unique within the page."
+        },
+        "label": {
+          "type": "string",
+          "description": "One of the label set. Absent on a detected but unclassified region.",
+          "enum": [
+            "text",
+            "reference_item",
+            "section_header",
+            "page_header",
+            "formula",
+            "list_item",
+            "page_footer",
+            "caption",
+            "picture",
+            "code",
+            "formula_number",
+            "footnote",
+            "table",
+            "title",
+            "aside_text",
+            "checkbox_selected",
+            "checkbox_unselected",
+            "document_index",
+            "form",
+            "key_value_region"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Model confidence. Mean across the reference corpus is 0.922."
+        },
+        "bbox": {
+          "type": "array",
+          "description": "[x0, y0, x1, y1] -- opposite corners, ORIGIN TOP-LEFT, in PDF points matching the page's width and height. NOT [x, y, width, height]: in the reference corpus 66% of elements would fall outside the page if the last two values were read as a size.",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "text": {
+          "type": "string",
+          "description": "Concatenated text of the region. Empty for pictures."
+        },
+        "text_cells": {
+          "type": "array",
+          "description": "Per-run text with its own geometry. Richer than bbox: a quad can describe rotated or skewed text.",
+          "items": {
+            "$ref": "#/$defs/text_cell"
+          }
+        },
+        "details": {
+          "type": "object",
+          "description": "Sub-classification, present on some picture and table elements. Keyed by the element's label, e.g. {\"picture\": {\"class_name\": \"table\", \"confidence\": 0.5}}.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "class_name": {
+                "type": "string"
+              },
+              "confidence": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "reading_order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position in the page's reading sequence. EXPERIMENTAL: declared but unverified -- no element in the 154-export reference corpus (37,625 elements) carries a value for it. Consumers must treat it as optional and absent."
+        }
+      }
+    },
+    "text_cell": {
+      "type": "object",
+      "required": [
+        "text",
+        "quad"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "quad": {
+          "type": "array",
+          "description": "Eight numbers: four (x, y) corners, same origin and unit as bbox.",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 8,
+          "maxItems": 8
+        },
+        "ltr": {
+          "type": "boolean",
+          "description": "Left-to-right text direction."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "from_ocr": {
+          "type": "boolean",
+          "description": "True when the text came from OCR rather than the PDF text layer."
+        },
+        "rgba": {
+          "type": "string",
+          "description": "Text colour as 8 hex digits, e.g. 000000ff."
+        },
+        "font_id": {
+          "type": "integer",
+          "description": "References the top-level fonts array."
+        },
+        "font_size": {
+          "type": "number"
+        }
+      }
+    }
+  }
+}

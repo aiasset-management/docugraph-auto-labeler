@@ -1,0 +1,34 @@
+name: Export format request
+description: Ask for a new output format, or report one producing wrong output
+labels: ["format", "enhancement"]
+body:
+  - type: input
+    id: format
+    attributes:
+      label: Which format
+      placeholder: "Pascal VOC / LabelMe / Kili / CVAT XML ..."
+    validations:
+      required: true
+  - type: textarea
+    id: consumer
+    attributes:
+      label: What will consume it
+      description: The trainer, library or platform you need to feed. This decides the exact variant we implement.
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification or example
+      description: A link to the format spec, or a small example file in the shape you need.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you be willing to contribute it?
+      description: Converters are self-contained — one module, one test file. We will help.
+      options:
+        - "Yes, with guidance"
+        - "Maybe"
+        - "No, requesting only"
+    validations:
+      required: true
