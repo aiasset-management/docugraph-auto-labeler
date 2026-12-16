@@ -7,8 +7,8 @@ project useful to a group of people it currently is not.
 ## Getting set up
 
 ```bash
-git clone https://github.com/aiasset-management/docugraph-sdk.git
-cd docugraph-sdk
+git clone https://github.com/aiasset-management/docugraph-auto-labeler.git
+cd docugraph-auto-labeler
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pytest

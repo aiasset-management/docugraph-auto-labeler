@@ -3,7 +3,7 @@ name: Publish to PyPI
 # Publishes on a tagged release using PyPI Trusted Publishing (OIDC).
 # No API token is stored in this repository.
 # Set up once at https://pypi.org/manage/account/publishing/
-#   owner: aiasset-management   repo: docugraph-sdk
+#   owner: aiasset-management   repo: docugraph-auto-labeler
 #   workflow: publish.yml       environment: pypi
 
 on:

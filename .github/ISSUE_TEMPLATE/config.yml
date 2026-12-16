@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea
-    url: https://github.com/aiasset-management/docugraph-sdk/discussions
+    url: https://github.com/aiasset-management/docugraph-auto-labeler/discussions
     about: Ask here rather than opening an issue.
   - name: Problem with the DocuGraph web app
     url: https://datalabeling.aiasset-management.com/
     about: This repository is the SDK only. For the labeling app itself, use the site.
   - name: Report a security vulnerability
-    url: https://github.com/aiasset-management/docugraph-sdk/security/advisories/new
+    url: https://github.com/aiasset-management/docugraph-auto-labeler/security/advisories/new
     about: Please do not file security issues publicly.

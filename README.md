@@ -12,7 +12,7 @@ and LLM pipelines.
 [![Notebook](https://img.shields.io/badge/example-Jupyter%20notebook-f37626.svg)](examples/notebooks/explore_coco_sample.ipynb)
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Sample data](https://img.shields.io/badge/sample%20data-CC%20BY%203.0-lightgrey.svg)](samples/ATTRIBUTION.md)
-[![CI](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml)
+[![CI](https://github.com/aiasset-management/docugraph-auto-labeler/actions/workflows/ci.yml/badge.svg)](https://github.com/aiasset-management/docugraph-auto-labeler/actions/workflows/ci.yml)
 
 ![DocuGraph Auto Labeler demo: upload a PDF, detect the page layout automatically, and export COCO annotations with text](docs/demo.gif)
 
@@ -96,7 +96,7 @@ and 415 labelled regions. Credits for the papers are in [`samples/ATTRIBUTION.md
 | Hugging Face `datasets` | Coming soon |
 | YOLO | Coming soon |
 
-Need another format? [Open a format request](https://github.com/aiasset-management/docugraph-sdk/issues/new?template=format_request.yml).
+Need another format? [Open a format request](https://github.com/aiasset-management/docugraph-auto-labeler/issues/new?template=format_request.yml).
 
 ## Datasets
 
@@ -259,7 +259,7 @@ GitHub shows a "Cite this repository" button based on [`CITATION.cff`](CITATION.
   title  = {DocuGraph Auto Labeler},
   author = {{AI Asset Management LLC}},
   year   = {2026},
-  url    = {https://github.com/aiasset-management/docugraph-sdk}
+  url    = {https://github.com/aiasset-management/docugraph-auto-labeler}
 }
 ```
 
@@ -269,7 +269,7 @@ When you use the sample data, also credit the source papers listed in
 ## Contributing
 
 Issues, questions and format requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md),
-or [open a format request](https://github.com/aiasset-management/docugraph-sdk/issues/new?template=format_request.yml).
+or [open a format request](https://github.com/aiasset-management/docugraph-auto-labeler/issues/new?template=format_request.yml).
 
 ## Licence
 

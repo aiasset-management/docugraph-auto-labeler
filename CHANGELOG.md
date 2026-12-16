@@ -45,5 +45,5 @@ had it done so, every converter would have produced wrong geometry.**
 Initial build against a schema reconstructed from the application's interface.
 Superseded by 0.2.0 before any public release.
 
-[Unreleased]: https://github.com/aiasset-management/docugraph-sdk/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/aiasset-management/docugraph-sdk/releases/tag/v0.2.0
+[Unreleased]: https://github.com/aiasset-management/docugraph-auto-labeler/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/aiasset-management/docugraph-auto-labeler/releases/tag/v0.2.0

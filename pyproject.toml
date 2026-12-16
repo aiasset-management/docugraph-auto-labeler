@@ -42,9 +42,9 @@ docugraph = "docugraph_sdk.cli:main"
 
 [project.urls]
 Homepage = "https://datalabeling.aiasset-management.com/"
-Repository = "https://github.com/aiasset-management/docugraph-sdk"
-Issues = "https://github.com/aiasset-management/docugraph-sdk/issues"
-Changelog = "https://github.com/aiasset-management/docugraph-sdk/blob/main/CHANGELOG.md"
+Repository = "https://github.com/aiasset-management/docugraph-auto-labeler"
+Issues = "https://github.com/aiasset-management/docugraph-auto-labeler/issues"
+Changelog = "https://github.com/aiasset-management/docugraph-auto-labeler/blob/main/CHANGELOG.md"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/docugraph_sdk"]

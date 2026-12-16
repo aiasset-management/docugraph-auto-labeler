@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately through GitHub's
-[private vulnerability reporting](https://github.com/aiasset-management/docugraph-sdk/security/advisories/new),
+[private vulnerability reporting](https://github.com/aiasset-management/docugraph-auto-labeler/security/advisories/new),
 which is the fastest route and needs no email from you. If you would rather use
 email, write to **h.alam@aiasset-management.com**.
 

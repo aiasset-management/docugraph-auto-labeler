@@ -4,7 +4,7 @@ title: "DocuGraph Auto Labeler"
 type: software
 authors:
   - name: "AI Asset Management LLC"
-repository-code: "https://github.com/aiasset-management/docugraph-sdk"
+repository-code: "https://github.com/aiasset-management/docugraph-auto-labeler"
 url: "https://aiasset-management.com/datalabeling/"
 license: Apache-2.0
 keywords:
