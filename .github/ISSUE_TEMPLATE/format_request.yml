@@ -21,14 +21,3 @@ body:
     attributes:
       label: Specification or example
       description: A link to the format spec, or a small example file in the shape you need.
-  - type: dropdown
-    id: help
-    attributes:
-      label: Would you be willing to contribute it?
-      description: Converters are self-contained — one module, one test file. We will help.
-      options:
-        - "Yes, with guidance"
-        - "Maybe"
-        - "No, requesting only"
-    validations:
-      required: true

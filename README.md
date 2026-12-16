@@ -244,7 +244,7 @@ repository to hear when it lands.
 ## Roadmap: next phase
 
 - **Python SDK:** converters and loaders for COCO, DocLayNet, Hugging Face, YOLO and
-  PyTorch. A preview of the source is in [`src/`](src/); it is not yet released on PyPI.
+  PyTorch.
 - **API:** send PDFs and receive labelled output programmatically.
 - **Hugging Face dataset:** the full COCO-with-text release.
 - **More export formats:** Hugging Face `datasets` and YOLO.
@@ -276,9 +276,7 @@ or [open a format request](https://github.com/aiasset-management/docugraph-auto-
 The code in this repository is Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 The papers in [`samples/`](samples/) are under CC BY 3.0; see
-[`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md). The sample export in
-[`examples/`](examples/) comes from an open-access paper under CC BY 4.0; see
-[`examples/README.md`](examples/README.md).
+[`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md).
 
 "DocuGraph" and the DocuGraph logo are trademarks of AI Asset Management LLC. The Apache-2.0
 licence covers the code in this repository; it does not grant rights to the name or logo.

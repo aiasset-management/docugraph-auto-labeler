@@ -1,36 +1,21 @@
-DocuGraph SDK
-Copyright 2026 {{LEGAL_ENTITY_NAME}}
+DocuGraph Auto Labeler
+Copyright 2026 AI Asset Management LLC (https://aiasset-management.com/)
 
-This product includes software developed at {{LEGAL_ENTITY_NAME}}
-(https://aiasset-management.com/).
-
----
+The code in this repository is licensed under the Apache License 2.0.
 
 Label taxonomy
 --------------
-The default 17-class label set used by this SDK follows the taxonomy
-established by DocLayNet and Docling:
+Eleven of the fifteen layout labels follow the DocLayNet taxonomy:
 
-  DocLayNet — https://github.com/DS4SD/DocLayNet
+  DocLayNet: https://github.com/DS4SD/DocLayNet
   Birgit Pfitzmann, Christoph Auer, Michele Dolfi, Ahmed S. Nassar,
   Peter Staar. "DocLayNet: A Large Human-Annotated Dataset for
   Document-Layout Analysis." KDD 2022.
 
-  Docling — https://github.com/docling-project/docling
-  Licensed under the MIT License.
+No code or data from DocLayNet is included. It is credited because the labels
+are designed to line up with it.
 
-This SDK reuses no code from either project. The taxonomy is credited
-here because interoperability with those datasets is a design goal and
-because the work deserves acknowledgement.
-
-Example data
-------------
-examples/sample-layout-export.json is a DocuGraph export of:
-
-  Gupta, K. et al. "Improved modeling of RNA-binding protein motifs in an
-  interpretable neural model of RNA splicing." Genome Biology 25, 23 (2024).
-  https://doi.org/10.1186/s13059-023-03162-x
-
-Published open access under the Creative Commons Attribution 4.0 International
-License (CC BY 4.0). The DocuGraph annotations are CC BY 4.0, copyright
-AI Asset Management.
+Sample data
+-----------
+The papers in samples/ are licensed under CC BY 3.0 and are not covered by the
+Apache License 2.0. Credits and changes are listed in samples/ATTRIBUTION.md.

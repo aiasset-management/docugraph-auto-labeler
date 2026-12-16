@@ -8,14 +8,7 @@
 
 ## Checklist
 
-- [ ] Tests added or updated
-- [ ] `pytest` passes locally
-- [ ] `ruff check .` and `ruff format --check .` pass
-- [ ] CHANGELOG.md updated under `## [Unreleased]`
-- [ ] If this changes the export schema or a converter's output, the change is
-      described in the PR body and `docs/schema.md` is updated
-
-## For a new export format
-
-- [ ] Round-trip or golden-file test included
-- [ ] Added to the format table in `README.md`
+- [ ] `ruff check .` passes
+- [ ] `python .github/scripts/check_repo.py` passes
+- [ ] Labels in `samples/` are unchanged
+- [ ] README updated if this adds or moves a file it links to

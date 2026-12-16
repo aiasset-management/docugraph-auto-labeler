@@ -15,20 +15,11 @@ disclosure date with you.
 
 ## Scope
 
-This policy covers the `docugraph-sdk` package in this repository.
-
-For issues in the hosted DocuGraph Auto Labeler service, including the web
-application and its API, use the same channels and say so — those are handled
-by the same team but on a different track.
+This policy covers this repository and the hosted DocuGraph Auto Labeler web
+application. When you report an issue in the web application, please say so.
 
 ## What to expect
 
 - We will keep you informed while we work on a fix.
 - We will credit you in the advisory unless you prefer otherwise.
 - We do not currently run a paid bug bounty.
-
-## Supported versions
-
-| Version | Supported |
-| --- | --- |
-| 0.2.x | Yes |
