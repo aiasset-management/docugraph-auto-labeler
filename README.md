@@ -42,8 +42,8 @@ application are not part of this repository.
 
 ## Features
 
-- **Automatic layout detection for PDFs.** Every region on every page is found and
-  labelled, with no manual drawing to start from.
+- **Automatic layout detection for PDFs.** The model finds and labels the regions on
+  each page, so you start from predicted boxes instead of drawing them by hand.
 - **Text with every box.** Each region keeps the text extracted from it, so one export
   serves both layout detection and text tasks.
 - **15 layout labels.** The 11 DocLayNet classes plus `code`, `reference_item`,

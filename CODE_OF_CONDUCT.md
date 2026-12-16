@@ -39,9 +39,3 @@ permanent repercussions as determined by other maintainers.
 Maintainers may take any action they judge appropriate, including warning,
 temporary ban, or permanent ban from project spaces. Where practical, the reason
 will be stated publicly.
-
----
-
-*Teams who prefer a standard text may replace this file with the
-[Contributor Covenant v2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/),
-which is licensed CC BY 4.0. The contact address above must be carried over.*
