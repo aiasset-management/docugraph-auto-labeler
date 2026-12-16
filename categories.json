@@ -1,0 +1,62 @@
+[
+ {
+  "id": 1,
+  "name": "caption"
+ },
+ {
+  "id": 2,
+  "name": "code"
+ },
+ {
+  "id": 3,
+  "name": "footnote"
+ },
+ {
+  "id": 4,
+  "name": "formula"
+ },
+ {
+  "id": 5,
+  "name": "list_item"
+ },
+ {
+  "id": 6,
+  "name": "page_footer"
+ },
+ {
+  "id": 7,
+  "name": "page_header"
+ },
+ {
+  "id": 8,
+  "name": "picture"
+ },
+ {
+  "id": 9,
+  "name": "reference_item"
+ },
+ {
+  "id": 10,
+  "name": "section_header"
+ },
+ {
+  "id": 11,
+  "name": "table"
+ },
+ {
+  "id": 12,
+  "name": "text"
+ },
+ {
+  "id": 13,
+  "name": "title"
+ },
+ {
+  "id": 14,
+  "name": "formula_number"
+ },
+ {
+  "id": 15,
+  "name": "aside_text"
+ }
+]
