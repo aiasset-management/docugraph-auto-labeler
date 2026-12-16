@@ -8,6 +8,28 @@ Turn PDFs into document-layout training data — and get it into COCO, PyTorch o
 [![CI](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml)
 [![Downloads](https://img.shields.io/pypi/dm/docugraph-sdk.svg)](https://pypi.org/project/docugraph-sdk/)
 
+## See it on a real page
+
+DocuGraph finds every region on a PDF page, labels it, and keeps the text inside it.
+This is one page from the sample in [`samples/`](samples/), exactly as the model labelled it:
+
+![A paper page with DocuGraph layout boxes: page headers, section header, body text and two code blocks](docs/screenshots/sample-page-with-boxes.png)
+
+The same page in the COCO file. Boxes are `[x, y, width, height]` in pixels of the
+page image, and every box carries its text:
+
+```json
+{"id": 2, "file_name": "images/snapl15_p309_22_wadler_p002.png", "width": 1241, "height": 1754}
+
+{"id": 17, "image_id": 2, "category_id": 7,  "bbox": [222.88, 128.8, 251.27, 20.92], "area": 5256.71,  "iscrowd": 0, "text": "A Complement to Blame"}
+{"id": 21, "image_id": 2, "category_id": 10, "bbox": [225.3, 376.02, 379.93, 29.69], "area": 11278.36, "iscrowd": 0, "text": "Blame calculus in a nutshell"}
+{"id": 24, "image_id": 2, "category_id": 12, "bbox": [253.52, 790.11, 262.47, 20.77], "area": 5452.37, "iscrowd": 0, "text": "Here is an untyped program."}
+```
+
+Category 7 is `page_header`, 10 is `section_header` and 12 is `text`; the full list is in
+[`samples/categories.json`](samples/categories.json). The sample holds two papers, 28 pages
+and 415 labelled regions. Credits for the papers are in [`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md).
+
 ## Install
 
 ```bash
@@ -186,7 +208,8 @@ module, one test file. See [CONTRIBUTING.md](CONTRIBUTING.md) and the
 Apache-2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 The sample export in `examples/` is derived from an open-access paper under CC BY 4.0;
-see `examples/README.md` for attribution.
+see `examples/README.md` for attribution. The papers in `samples/` are under CC BY 3.0;
+see [`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md).
 
 "DocuGraph" and the DocuGraph logo are trademarks of AI Asset Management LLC. The Apache-2.0
 licence covers the code in this repository; it does not grant rights to the name or logo.
