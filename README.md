@@ -114,14 +114,14 @@ paper = "samples/snapl15_p309_22_wadler"
 coco = json.load(open(f"{paper}/snapl15_p309_22_wadler.json", encoding="utf-8"))
 names = {c["id"]: c["name"] for c in coco["categories"]}
 
-page = coco["images"][1]                      # page 2
+page = coco["images"][1]  # page 2
 img = Image.open(f"{paper}/{page['file_name']}").convert("RGB")
 draw = ImageDraw.Draw(img)
 
 for ann in coco["annotations"]:
     if ann["image_id"] != page["id"]:
         continue
-    x, y, w, h = ann["bbox"]                  # pixels, same scale as the image
+    x, y, w, h = ann["bbox"]  # pixels, same scale as the image
     draw.rectangle([x, y, x + w, y + h], outline="red", width=3)
     print(f"{names[ann['category_id']]:<15} {ann['text'][:60]}")
 
