@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use DocuGraph Auto Labeler or its sample data, please cite it as below."
+title: "DocuGraph Auto Labeler"
+type: software
+authors:
+  - name: "AI Asset Management LLC"
+repository-code: "https://github.com/aiasset-management/docugraph-sdk"
+url: "https://aiasset-management.com/datalabeling/"
+license: Apache-2.0
+keywords:
+  - document layout analysis
+  - PDF annotation
+  - data labeling
+  - COCO
+  - DocLayNet
+  - document AI
+  - layout detection
+  - training data

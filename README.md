@@ -1,20 +1,71 @@
-# DocuGraph Auto Labeler
+# DocuGraph Auto Labeler: AI PDF annotation for document layout analysis
 
-Layout-labelled document data for training document AI models: every region on a PDF
-page boxed, labelled and paired with the text inside it, exported as COCO or DocLayNet.
+**DocuGraph Auto Labeler** turns PDFs into training data for document AI. It detects the
+layout of every page (titles, section headers, paragraphs, lists, tables, figures,
+formulas, code, footnotes and references), keeps the extracted text with every box, and
+exports a ready-to-train **COCO** or **DocLayNet** dataset. Use it for PDF annotation,
+document layout detection, data labeling and building datasets for OCR, document parsing
+and LLM pipelines.
 
+[![Try it free](https://img.shields.io/badge/try%20it-in%20your%20browser-2563eb.svg)](https://aiasset-management.com/datalabeling/)
+[![Export](https://img.shields.io/badge/export-COCO%20%7C%20DocLayNet-0f766e.svg)](#export-formats-coco-and-doclaynet)
+[![Notebook](https://img.shields.io/badge/example-Jupyter%20notebook-f37626.svg)](examples/notebooks/explore_coco_sample.ipynb)
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Sample data](https://img.shields.io/badge/sample%20data-CC%20BY%203.0-lightgrey.svg)](samples/ATTRIBUTION.md)
 [![CI](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/aiasset-management/docugraph-sdk/actions/workflows/ci.yml)
 
-**[Try DocuGraph Auto Labeler in your browser](https://aiasset-management.com/datalabeling/)**
+![DocuGraph Auto Labeler demo: upload a PDF, detect the page layout automatically, and export COCO annotations with text](docs/demo.gif)
 
-This repository shows what DocuGraph produces and gives you real output to work with:
-a demo of the labelling, a sample dataset, and examples for reading it. The labelling
-model and the web application are a hosted product by AI Asset Management LLC; their
-code is not part of this repository.
+**[Try DocuGraph Auto Labeler in your browser](https://aiasset-management.com/datalabeling/)** ·
+[Sample dataset](#datasets) · [Notebook](examples/notebooks/explore_coco_sample.ipynb) ·
+[Export formats](#export-formats-coco-and-doclaynet) · [FAQ](#faq)
 
-## See it on a real page
+DocuGraph Auto Labeler is a hosted product by AI Asset Management LLC. This repository
+shows what it produces and gives you real output to work with: a demo, a sample COCO
+dataset with text, and examples for loading it. The labelling model and the web
+application are not part of this repository.
+
+## Contents
+
+- [Features](#features)
+- [How it works](#how-it-works)
+- [See it on a real page](#see-it-on-a-real-page-boxes-labels-and-text)
+- [Export formats](#export-formats-coco-and-doclaynet)
+- [Datasets](#datasets)
+- [Examples and notebooks](#examples-and-notebooks)
+- [Use cases](#use-cases)
+- [FAQ](#faq)
+- [Roadmap](#roadmap-next-phase)
+- [Citation](#citation)
+- [Contributing](#contributing)
+- [Licence](#licence)
+
+## Features
+
+- **Automatic layout detection for PDFs.** Every region on every page is found and
+  labelled, with no manual drawing to start from.
+- **Text with every box.** Each region keeps the text extracted from it, so one export
+  serves both layout detection and text tasks.
+- **15 layout labels.** The 11 DocLayNet classes plus `code`, `reference_item`,
+  `formula_number` and `aside_text` for academic and technical documents.
+- **Review in a visual editor.** Check boxes and change labels in the browser before you
+  export.
+- **Layout or reading order.** Build a layout detection dataset or a reading order
+  detection dataset from the same upload.
+- **Training-ready export.** COCO object detection format with per-box text, or
+  DocLayNet. Boxes are in pixels of the page image, so they line up with no scaling.
+
+## How it works
+
+| 1. Upload a PDF | 2. Choose the dataset type | 3. Review the detected layout |
+| --- | --- | --- |
+| ![Upload screen of DocuGraph Auto Labeler](docs/screenshots/app-upload.png) | ![Dataset type dialog: layout detection or reading order detection](docs/screenshots/app-dataset-type.png) | ![A PDF page with title, section header, text and page footer regions labelled automatically](docs/screenshots/app-layout-labels.png) |
+
+4. **Export** the labelled pages as a COCO or DocLayNet dataset:
+
+![COCO export with text: image entry and three annotations with bbox, category and text](docs/screenshots/coco-json-output.png)
+
+## See it on a real page: boxes, labels and text
 
 DocuGraph finds every region on a PDF page, labels it, and keeps the text inside it.
 This is one page from the sample in [`samples/`](samples/), exactly as the model labelled it:
@@ -36,16 +87,7 @@ Category 7 is `page_header`, 10 is `section_header` and 12 is `text`; the full l
 [`samples/categories.json`](samples/categories.json). The sample holds two papers, 28 pages
 and 415 labelled regions. Credits for the papers are in [`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md).
 
-## What DocuGraph does
-
-1. **Upload a PDF.** Each page is processed in the browser app.
-2. **Layout detection.** The model finds every region on the page: titles, headers,
-   paragraphs, lists, code, formulas, tables, figures, footnotes and references.
-3. **Text extraction.** The text inside each region is kept with its box.
-4. **Review.** Boxes and labels can be checked and corrected in the app.
-5. **Export.** Download the result as a training-ready dataset.
-
-## Export formats
+## Export formats: COCO and DocLayNet
 
 | Format | Status |
 | --- | --- |
@@ -100,7 +142,21 @@ technical documents.
 
 A larger COCO-with-text dataset will be published on Hugging Face. Coming soon.
 
-## Examples
+## Examples and notebooks
+
+### Jupyter notebook
+
+[`examples/notebooks/explore_coco_sample.ipynb`](examples/notebooks/explore_coco_sample.ipynb)
+loads the sample, counts labels, draws the layout boxes on a page, prints the text of
+every region, crops a region and builds a document outline from the section headers. The
+outputs are saved, so you can read it on GitHub without running it. To run it yourself:
+
+```bash
+pip install pillow matplotlib notebook
+jupyter notebook examples/notebooks/explore_coco_sample.ipynb
+```
+
+### Load the COCO file in a few lines
 
 Draw the boxes on a sample page and print each region's label and text. Needs only
 [Pillow](https://pypi.org/project/pillow/) (`pip install pillow`); run it from the
@@ -129,9 +185,61 @@ img.save("page-with-boxes.png")
 ```
 
 Because `bbox` is `[x, y, width, height]` in pixels of the page image, the boxes line up
-with the PNG as they are. No scaling is needed.
+with the PNG as they are. No scaling is needed. Any tool that reads COCO can open the
+JSON file together with its `images/` folder.
 
-More examples as notebooks are coming soon.
+## Use cases
+
+- **Train a document layout detection model.** Use the COCO export as object detection
+  training data, or fine-tune a model trained on DocLayNet with matching classes.
+- **Prepare documents for LLM and RAG pipelines.** Region labels and text let you keep
+  headings, drop page headers and footers, and split documents by section instead of by
+  character count.
+- **Build reading order datasets.** Create a reading order detection dataset from the
+  same PDFs.
+- **Evaluate PDF parsers and OCR.** Compare another tool's regions and text against a
+  labelled page.
+- **Speed up manual annotation.** Start from predicted labels and correct them in the
+  editor instead of drawing every box by hand.
+
+## FAQ
+
+**What is DocuGraph Auto Labeler?**
+A browser-based PDF annotation tool. It detects the layout of each page, labels every
+region, keeps the text inside it, and exports a dataset for training document AI models.
+
+**Can I try it for free?**
+Yes, you can label PDFs in the browser at
+[aiasset-management.com/datalabeling](https://aiasset-management.com/datalabeling/). The
+site lists the current upload limits.
+
+**Is the model open source?**
+No. The labelling model and the web application are a hosted product. This repository
+holds a demo, sample data and examples, with code under Apache-2.0.
+
+**What is in a COCO export?**
+The standard COCO `images`, `annotations` and `categories`, plus a `text` field on each
+annotation with the text inside the box. `bbox` is `[x, y, width, height]` in pixels of
+the page image.
+
+**How does it relate to DocLayNet?**
+DocLayNet is a public layout dataset with 11 classes. DocuGraph uses those 11 classes and
+adds four more, and it can export in DocLayNet format.
+
+**Are the sample labels checked by hand?**
+No. The sample is the model's output exactly as exported, so it shows the model as it
+is, including its mistakes.
+
+**Can I use the sample data commercially?**
+The sample papers are under CC BY 3.0, which allows commercial use with attribution. See
+[`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md) for the credits to keep.
+
+**Is there an API or Python SDK?**
+Both are planned for the next phase; see the [roadmap](#roadmap-next-phase).
+
+**When is the full dataset coming?**
+A larger COCO-with-text dataset will be published on Hugging Face. Watch or star this
+repository to hear when it lands.
 
 ## Roadmap: next phase
 
@@ -139,10 +247,29 @@ More examples as notebooks are coming soon.
   PyTorch. A preview of the source is in [`src/`](src/); it is not yet released on PyPI.
 - **API:** send PDFs and receive labelled output programmatically.
 - **Hugging Face dataset:** the full COCO-with-text release.
+- **More export formats:** Hugging Face `datasets` and YOLO.
+
+## Citation
+
+If you use DocuGraph Auto Labeler or its sample data in your work, please cite it.
+GitHub shows a "Cite this repository" button based on [`CITATION.cff`](CITATION.cff):
+
+```bibtex
+@software{docugraph_auto_labeler,
+  title  = {DocuGraph Auto Labeler},
+  author = {{AI Asset Management LLC}},
+  year   = {2026},
+  url    = {https://github.com/aiasset-management/docugraph-sdk}
+}
+```
+
+When you use the sample data, also credit the source papers listed in
+[`samples/ATTRIBUTION.md`](samples/ATTRIBUTION.md).
 
 ## Contributing
 
-Issues and format requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues, questions and format requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md),
+or [open a format request](https://github.com/aiasset-management/docugraph-sdk/issues/new?template=format_request.yml).
 
 ## Licence
 

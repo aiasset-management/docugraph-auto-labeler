@@ -1,5 +1,20 @@
 # Examples
 
+## Notebooks
+
+| Notebook | Needs | Shows |
+| --- | --- | --- |
+| [`notebooks/explore_coco_sample.ipynb`](notebooks/explore_coco_sample.ipynb) | `pip install pillow matplotlib` | Load the COCO sample in `samples/`, draw layout boxes, read the text of every region |
+
+## SDK preview scripts
+
+These scripts use the Python SDK preview in `src/`, which is planned for the next phase
+and not yet on PyPI. Install it from a clone of this repository first:
+
+```bash
+pip install -e .
+```
+
 Each script runs against `sample-layout-export.json` in this directory.
 
 ## About the sample
