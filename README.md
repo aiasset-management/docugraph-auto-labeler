@@ -9,6 +9,7 @@ and LLM pipelines.
 
 [![Try it free](https://img.shields.io/badge/try%20it-in%20your%20browser-2563eb.svg)](https://aiasset-management.com/datalabeling/)
 [![Export](https://img.shields.io/badge/export-COCO%20%7C%20DocLayNet-0f766e.svg)](#export-formats-coco-and-doclaynet)
+[![Hugging Face dataset](https://img.shields.io/badge/Hugging%20Face-dataset-ffcc4d.svg)](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout)
 [![Notebook](https://img.shields.io/badge/example-Jupyter%20notebook-f37626.svg)](examples/notebooks/explore_coco_sample.ipynb)
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Sample data](https://img.shields.io/badge/sample%20data-CC%20BY%203.0-lightgrey.svg)](samples/ATTRIBUTION.md)
@@ -17,12 +18,13 @@ and LLM pipelines.
 ![DocuGraph Auto Labeler demo: upload a PDF, detect the page layout automatically, and export COCO annotations with text](docs/demo.gif)
 
 **[Try DocuGraph Auto Labeler in your browser](https://aiasset-management.com/datalabeling/)** ·
-[Sample dataset](#datasets) · [Notebook](examples/notebooks/explore_coco_sample.ipynb) ·
+[Dataset on Hugging Face](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout) · [Sample dataset](#datasets) · [Notebook](examples/notebooks/explore_coco_sample.ipynb) ·
 [Export formats](#export-formats-coco-and-doclaynet) · [FAQ](#faq)
 
 DocuGraph Auto Labeler is a hosted product by AI Asset Management LLC. This repository
 shows what it produces and gives you real output to work with: a demo, a sample COCO
-dataset with text, and examples for loading it. The labelling model and the web
+dataset with text, examples for loading it, and a
+[2,364-page PDF layout dataset on Hugging Face](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout). The labelling model and the web
 application are not part of this repository.
 
 ## Contents
@@ -138,9 +140,27 @@ lines up with what layout models already train on. `code`, `reference_item`,
 `formula_number` and `aside_text` go beyond DocLayNet, which matters for academic and
 technical documents.
 
-### Full dataset
+### Full dataset on Hugging Face
 
-A larger COCO-with-text dataset will be published on Hugging Face. Coming soon.
+[`aiasset-management/docugraph-pdf-layout`](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout) is a larger document layout analysis
+dataset made with DocuGraph Auto Labeler:
+
+| | |
+| --- | --- |
+| Documents | 130 openly licensed research papers, mostly computer science |
+| Pages | 2,364 page images |
+| Labelled regions | 28,434, each with its extracted text |
+| Labels | the same 15 as above |
+| Formats | Hugging Face `datasets` (Parquet) and the original COCO JSON |
+| Licence | each page keeps its paper's licence: CC BY 4.0 (106 papers) or CC BY 3.0 (24) |
+
+```py
+from datasets import load_dataset
+
+ds = load_dataset("aiasset-management/docugraph-pdf-layout", split="train")
+```
+
+Like the sample, the labels are the model's output without manual correction.
 
 ## Examples and notebooks
 
@@ -237,16 +257,15 @@ The sample papers are under CC BY 3.0, which allows commercial use with attribut
 **Is there an API or Python SDK?**
 Both are planned for the next phase; see the [roadmap](#roadmap-next-phase).
 
-**When is the full dataset coming?**
-A larger COCO-with-text dataset will be published on Hugging Face. Watch or star this
-repository to hear when it lands.
+**Is there a larger dataset?**
+Yes. [DocuGraph PDF Layout on Hugging Face](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout) has 2,364 labelled pages from 130
+openly licensed papers, in Hugging Face and COCO format.
 
 ## Roadmap: next phase
 
 - **Python SDK:** converters and loaders for COCO, DocLayNet, Hugging Face, YOLO and
   PyTorch.
 - **API:** send PDFs and receive labelled output programmatically.
-- **Hugging Face dataset:** the full COCO-with-text release.
 - **More export formats:** Hugging Face `datasets` and YOLO.
 
 ## Citation
