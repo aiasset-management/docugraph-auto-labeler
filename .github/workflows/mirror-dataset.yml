@@ -1,0 +1,145 @@
+name: Mirror dataset to a Release
+
+# Copies the Hugging Face dataset into a GitHub Release, so the dataset is
+# downloadable from GitHub without putting 1.3 GB into the repository.
+#
+# Why a Release and not Git LFS: GitHub does not limit the total size of the
+# binary files in a release, and release downloads do not count against the
+# organisation's Git LFS bandwidth. Git LFS would, and the quota is shared by
+# every visitor -- once it runs out, downloads stop for everyone.
+#
+# Cost: standard runners on a public repository are free.
+#
+# Run it from Actions -> Mirror dataset to a Release -> Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      hf_dataset:
+        description: Hugging Face dataset id
+        default: aiasset-management/docugraph-pdf-layout
+        required: true
+      tag:
+        description: Release tag to create or update
+        default: dataset-v1
+        required: true
+      revision:
+        description: Branch, tag or commit on Hugging Face
+        default: main
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Hugging Face client
+        run: pip install --quiet "huggingface_hub>=0.25"
+
+      - name: Download the dataset
+        env:
+          HF_DATASET: ${{ inputs.hf_dataset }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+
+          path = snapshot_download(
+              repo_id=os.environ["HF_DATASET"],
+              repo_type="dataset",
+              revision=os.environ["REVISION"],
+              local_dir="data",
+          )
+          print("downloaded to", path)
+          PY
+          echo "--- what came down ---"
+          du -sh data
+          find data -maxdepth 2 -type d | head -40
+
+      - name: Build the archives
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd data
+          rm -rf .cache .gitattributes
+
+          # One archive per top-level item, so somebody who only wants the
+          # annotations does not have to pull the page images as well.
+          for item in */ ; do
+            [ -d "$item" ] || continue
+            name="${item%/}"
+            echo "archiving $name"
+            tar -czf "../dist/docugraph-pdf-layout-${name}.tar.gz" "$name"
+          done
+
+          # Loose files at the top level go into one archive together.
+          loose=$(find . -maxdepth 1 -type f -printf '%f\n')
+          if [ -n "$loose" ]; then
+            echo "$loose" | tar -czf ../dist/docugraph-pdf-layout-root.tar.gz -T -
+          fi
+
+          cd ../dist
+
+          # A release asset must stay under the per-file limit, so split anything
+          # large into parts the user can rejoin with `cat parts* > file`.
+          for f in *.tar.gz; do
+            size=$(stat -c%s "$f")
+            if [ "$size" -gt 1900000000 ]; then
+              echo "splitting $f ($size bytes)"
+              split -b 1900M -d --additional-suffix=.part "$f" "${f}."
+              rm "$f"
+            fi
+          done
+
+          sha256sum * > SHA256SUMS.txt
+          ls -lh
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          HF_DATASET: ${{ inputs.hf_dataset }}
+        run: |
+          set -euo pipefail
+          notes=$(cat <<EOF
+          Mirror of the DocuGraph PDF Layout dataset.
+
+          The dataset's home is Hugging Face, which gives you the dataset viewer,
+          Parquet streaming and \`load_dataset()\`:
+          https://huggingface.co/datasets/${HF_DATASET}
+
+          \`\`\`python
+          from datasets import load_dataset
+          ds = load_dataset("${HF_DATASET}")
+          \`\`\`
+
+          These files are a plain download for anyone who would rather not use
+          Hugging Face. Verify them with \`sha256sum -c SHA256SUMS.txt\`.
+          Any file split into \`.partNN\` pieces rejoins with
+          \`cat NAME.tar.gz.*.part > NAME.tar.gz\`.
+
+          Licence: the layout annotations are CC BY 4.0. Each page keeps the
+          licence of its source paper, recorded in the dataset card.
+          EOF
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --notes "$notes"
+          else
+            gh release create "$TAG" --title "DocuGraph PDF Layout dataset" --notes "$notes"
+          fi
+
+          gh release upload "$TAG" dist/* --clobber
+          echo "done:"
+          gh release view "$TAG" --json assets --jq '.assets[] | "\\(.name)  \\(.size)"'
