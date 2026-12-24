@@ -162,6 +162,13 @@ ds = load_dataset("aiasset-management/docugraph-pdf-layout", split="train")
 
 Like the sample, the labels are the model's output without manual correction.
 
+**Mirror on GitHub.** The same files are attached to the
+[`dataset-v1` release](https://github.com/aiasset-management/docugraph-auto-labeler/releases/tag/dataset-v1),
+for anyone who would rather not use Hugging Face. The COCO annotations and the page
+images are separate archives, so you can take one without the other, and
+`SHA256SUMS.txt` verifies them. Hugging Face remains the better route: it has the
+dataset viewer, Parquet streaming and `load_dataset()`.
+
 ## Examples and notebooks
 
 ### Jupyter notebook
