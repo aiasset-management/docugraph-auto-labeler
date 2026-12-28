@@ -11,6 +11,7 @@ and LLM pipelines.
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aiasset-management/docugraph-auto-labeler/blob/main/examples/notebooks/quickstart_colab.ipynb)
 [![Export](https://img.shields.io/badge/export-COCO%20%7C%20DocLayNet-0f766e.svg)](#export-formats-coco-and-doclaynet)
 [![Hugging Face dataset](https://img.shields.io/badge/Hugging%20Face-dataset-ffcc4d.svg)](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout)
+[![Explore the dataset](https://img.shields.io/badge/explore-labelled%20pages-7c3aed.svg)](https://huggingface.co/spaces/aiasset-management/docugraph-pdf-layout-explorer)
 [![Notebook](https://img.shields.io/badge/example-Jupyter%20notebook-f37626.svg)](examples/notebooks/explore_coco_sample.ipynb)
 [![License](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Sample data](https://img.shields.io/badge/sample%20data-CC%20BY%203.0-lightgrey.svg)](samples/ATTRIBUTION.md)
@@ -162,6 +163,10 @@ ds = load_dataset("aiasset-management/docugraph-pdf-layout", split="train")
 ```
 
 Like the sample, the labels are the model's output without manual correction.
+
+To look before downloading, the
+[DocuGraph PDF Layout explorer](https://huggingface.co/spaces/aiasset-management/docugraph-pdf-layout-explorer) opens any of the 2,364 pages in the browser,
+draws the labelled regions and shows the text kept with each one.
 
 **Mirror on GitHub.** The same files are attached to the
 [`dataset-v1` release](https://github.com/aiasset-management/docugraph-auto-labeler/releases/tag/dataset-v1),
