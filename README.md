@@ -8,6 +8,7 @@ document layout detection, data labeling and building datasets for OCR, document
 and LLM pipelines.
 
 [![Try it free](https://img.shields.io/badge/try%20it-in%20your%20browser-2563eb.svg)](https://aiasset-management.com/datalabeling/)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/aiasset-management/docugraph-auto-labeler/blob/main/examples/notebooks/quickstart_colab.ipynb)
 [![Export](https://img.shields.io/badge/export-COCO%20%7C%20DocLayNet-0f766e.svg)](#export-formats-coco-and-doclaynet)
 [![Hugging Face dataset](https://img.shields.io/badge/Hugging%20Face-dataset-ffcc4d.svg)](https://huggingface.co/datasets/aiasset-management/docugraph-pdf-layout)
 [![Notebook](https://img.shields.io/badge/example-Jupyter%20notebook-f37626.svg)](examples/notebooks/explore_coco_sample.ipynb)
